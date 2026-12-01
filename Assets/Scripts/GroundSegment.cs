@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class GroundSegment : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private BoxCollider2D boxCollider2D;
     private float segmentWidth;
     private int segmentCount = 3;
@@ -13,7 +13,7 @@ public class GroundSegment : MonoBehaviour
     }
     private void Update()
     {
-        transform.Translate(Vector2.left * moveSpeed * Time.deltaTime);
+        transform.Translate(Vector2.left * gameManager.WorldSpeed * Time.deltaTime);
         GroundSwitch();
     }
 

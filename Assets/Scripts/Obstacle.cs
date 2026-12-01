@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Obstacle : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private float destroyDistance = -20f;
     private GameManager gameManager;
 
@@ -28,7 +27,7 @@ public class Obstacle : MonoBehaviour
 
     private void MoveObstacle()
     {
-        transform.Translate(Vector2.left * moveSpeed * Time.deltaTime);
+        transform.Translate(Vector2.left * gameManager.WorldSpeed * Time.deltaTime);
     }
 
     private void DestroyObstacle()
