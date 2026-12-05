@@ -7,10 +7,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float worldSpeed = 10f;
     public float WorldSpeed => worldSpeed;
     public event Action OnLose;
+    public event Action OnNewRecord;
     private bool isLose;
     public bool IsGameEnded => isLose;
     private float distance = 0f;
     public float Distance => distance;
+    private int bestDistance;
+    public int BestDistance => bestDistance;
+
+    private void Awake()
+    {
+        bestDistance = PlayerPrefs.GetInt("BestDistance", 0);
+    }
 
     private void Update()
     {
@@ -22,6 +30,13 @@ public class GameManager : MonoBehaviour
     public void Lose()
     {
         if(isLose) return;
+        if((int)distance > bestDistance)
+        {
+            OnNewRecord?.Invoke();
+            bestDistance = (int)distance;
+            PlayerPrefs.SetInt("BestDistance", (int)distance);
+            PlayerPrefs.Save();
+        }
         isLose = true;
         OnLose?.Invoke();
         Time.timeScale = 0f;
@@ -31,5 +46,13 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    [ContextMenu("Reset Record")]
+    private void ResetRecord()
+    {
+        bestDistance = 0;
+        PlayerPrefs.DeleteKey("BestDistance");
+        PlayerPrefs.Save();
     }
 }
