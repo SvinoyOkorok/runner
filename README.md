@@ -1,6 +1,6 @@
 #Fox Runner
 2D бесконечный раннер на Unity.
-![Геймплей](Screenshots/gameplay.png)
+![Геймплей](Screenshots/gameplay.PNG)
 **Играть в браузере**
 ##Управление
 Space - прыжок
