@@ -1362,6 +1362,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   worldSpeed: 10
+  acceleration: 0.5
+  maxWorldSpeed: 32
 --- !u!4 &1302741448
 Transform:
   m_ObjectHideFlags: 0

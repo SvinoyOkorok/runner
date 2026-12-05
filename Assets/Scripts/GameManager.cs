@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private float worldSpeed = 10f;
+    [SerializeField] private float acceleration = 0.5f;
+    [SerializeField] private float maxWorldSpeed = 25f;
     public float WorldSpeed => worldSpeed;
     public event Action OnLose;
     public event Action OnNewRecord;
@@ -24,6 +26,7 @@ public class GameManager : MonoBehaviour
     {
         if(!isLose)
         {
+            worldSpeed = Math.Min(maxWorldSpeed, worldSpeed + acceleration * Time.deltaTime);
             distance += worldSpeed * Time.deltaTime;
         }
     }
