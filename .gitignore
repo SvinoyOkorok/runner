@@ -35,3 +35,7 @@ desktop.ini
 
 # Local-only files
 _chat_context.txt
+
+# Кроме билда для GitHub Pages
+!docs/
+!docs/Build/
